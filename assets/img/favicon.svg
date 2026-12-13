@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Advocacia AVM">
+  <rect width="64" height="64" rx="14" fill="#112c4d"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#d6b56d" stroke-width="2" opacity="0.85"/>
+  <path d="M19 44L27.5 20h4L40 44h-4.2l-1.9-5.8h-8.8L23.2 44H19zm7.1-9.2h6.8l-3.4-10.3-3.4 10.3z" fill="#ffffff"/>
+  <path d="M40.5 20h4.3l3.6 11.4L52 20h4.1l-6.4 18.5h-2.8L40.5 20z" fill="#d6b56d" opacity="0.92"/>
+</svg>
