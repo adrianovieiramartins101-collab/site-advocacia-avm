@@ -34,29 +34,30 @@
     });
   }
 
-  // Formulário inteligente de triagem (Contato -> WhatsApp ou E-mail)
+  // Formulário de contato -> WhatsApp ou E-mail
   var contactForm = document.getElementById('avmContactForm');
   var feedbackEl = document.getElementById('formFeedback');
   var emailBtn = document.getElementById('sendEmailBtn');
 
   function collectFormData() {
-    var nome = (document.getElementById('cNome')?.value || '').trim();
-    var telefone = (document.getElementById('cTelefone')?.value || '').trim();
-    var cidade = (document.getElementById('cCidade')?.value || '').trim();
-    var area = (document.getElementById('cArea')?.value || '').trim();
-    var modalidade = (document.getElementById('cModalidade')?.value || '').trim();
-    var mensagem = (document.getElementById('cMensagem')?.value || '').trim();
-    return { nome: nome, telefone: telefone, cidade: cidade, area: area, modalidade: modalidade, mensagem: mensagem };
+    return {
+      nome: (document.getElementById('cNome')?.value || '').trim(),
+      telefone: (document.getElementById('cTelefone')?.value || '').trim(),
+      cidade: (document.getElementById('cCidade')?.value || '').trim(),
+      area: (document.getElementById('cArea')?.value || '').trim(),
+      modalidade: (document.getElementById('cModalidade')?.value || '').trim(),
+      mensagem: (document.getElementById('cMensagem')?.value || '').trim()
+    };
   }
 
   function buildMessageText(data) {
     var lines = [
-      'Olá, Advocacia AVM! Gostaria de agendar um atendimento jurídico.',
+      'Olá, Dr. Adriano! Gostaria de agendar um atendimento pela Advocacia AVM.',
       '',
       'Nome: ' + data.nome,
       'Cidade / Região: ' + (data.cidade || 'Não informada'),
       'Área de interesse: ' + (data.area || 'A definir'),
-      'Preferência: ' + (data.modalidade || 'Presencial ou Digital')
+      'Preferência: ' + (data.modalidade || 'Presencial em Santo André ou Online')
     ];
     if (data.telefone) {
       lines.push('Telefone de contato: ' + data.telefone);
@@ -77,8 +78,7 @@
         }
         return;
       }
-      var text = buildMessageText(data);
-      var waUrl = 'https://wa.me/5511998816709?text=' + encodeURIComponent(text);
+      var waUrl = 'https://wa.me/5511998816709?text=' + encodeURIComponent(buildMessageText(data));
       if (feedbackEl) {
         feedbackEl.textContent = 'Abrindo conversa no WhatsApp (11) 99881-6709 com os dados preenchidos...';
       }
@@ -96,9 +96,8 @@
         return;
       }
       var subject = 'Contato Jurídico — ' + (data.area || 'Atendimento') + ' (' + data.nome + ')';
-      var body = buildMessageText(data);
       var mailUrl = 'mailto:adrianovieiramartins@adv.oabsp.org.br?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildMessageText(data));
       if (feedbackEl) {
         feedbackEl.textContent = 'Abrindo seu aplicativo de e-mail para envio ao escritório...';
       }
