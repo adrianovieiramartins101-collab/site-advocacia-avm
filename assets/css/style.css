@@ -671,6 +671,29 @@ h1, h2, h3, h4 {
   font-size: 0.9rem;
 }
 
+.story-transparency {
+  background: rgba(198, 160, 78, 0.09);
+  border: 1px solid rgba(198, 160, 78, 0.35);
+  border-left: 4px solid var(--navy-900);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin: 0 0 22px;
+}
+
+.story-transparency strong {
+  display: block;
+  color: var(--navy-900);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.story-transparency p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
 /* Cards de Áreas */
 .card {
   background: var(--surface);
