@@ -411,6 +411,15 @@ h1, h2, h3, h4 {
   max-width: 620px;
 }
 
+.hero-bio p {
+  margin: 0 0 10px;
+  line-height: 1.58;
+}
+
+.hero-bio p:last-child {
+  margin-bottom: 0;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -692,6 +701,31 @@ h1, h2, h3, h4 {
   color: var(--muted);
   font-size: 0.94rem;
   line-height: 1.6;
+}
+
+.bio-editorial {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 4px solid var(--gold-500);
+  border-radius: var(--radius-md);
+  padding: 32px 36px;
+  box-shadow: var(--shadow-sm);
+  max-width: 920px;
+}
+
+.bio-editorial p {
+  color: var(--muted);
+  font-size: 0.99rem;
+  line-height: 1.72;
+  margin: 0 0 14px;
+}
+
+.bio-editorial p:last-child {
+  margin-bottom: 0;
+}
+
+.bio-editorial strong {
+  color: var(--navy-900);
 }
 
 /* Cards de Áreas */
